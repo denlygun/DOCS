@@ -1,0 +1,270 @@
+:root {
+    --primary-color: #007bff;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --info-color: #17a2b8;
+    --dark-color: #343a40;
+    --light-bg: #f8f9fa;
+}
+
+body {
+    background-color: var(--light-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.sidebar {
+    height: 100%; /* Розтягуємо на всю висоту вікна */
+    background: linear-gradient(180deg, #f0f7ff 0%, #e0edff 100%); /* Дуже світлий синій градієнт зверху вниз */
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05); /* Легка тінь */
+    border-right: 1px solid #d0e0f0; /* Легка межа для відокремлення */
+    display: flex; /* Використовуємо flexbox для розтягування вмісту */
+    flex-direction: column; /* Елементи розташовані по вертикалі */
+
+}
+
+.sidebar .nav-link {
+    color: #34495e; /* Темніший текст для кращої читабельності */
+    transition: all 0.3s ease;
+    border-radius: 8px; /* Невеликий радіус */
+    margin: 4px 0;
+    padding: 10px 14px;
+    font-weight: 500;
+}
+
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+    background: rgba(0, 123, 255, 0.1); /* Легкий синій фон при наведенні/активний */
+    color: #007bff; /* Основний синій акцентний колір */
+    transform: translateX(4px); /* Менший зсув */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Менш виразна тінь */
+}
+
+.sidebar .nav-link i {
+    color: #6c757d; /* Іконки за замовчуванням сірі */
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar .nav-link.active i {
+    color: #007bff; /* Активні іконки - сині */
+}
+
+/* Стилі для заголовка сайдбару */
+.sidebar .mb-4.text-center {
+    padding-bottom: 15px; /* Відступ знизу для заголовка */
+    border-bottom: 1px solid #d0e0f0; /* Роздільник */
+    margin-bottom: 20px !important;
+}
+
+.sidebar .mb-4 h4 {
+    color: #007bff !important; /* Насичений синій для заголовка */
+    font-weight: 700; /* Жирний шрифт */
+    font-size: 1.6rem;
+}
+
+.sidebar .mb-4 small {
+    color: #6c757d !important; /* Сірий для підзаголовка */
+}
+
+.sidebar .mb-4 i {
+    color: #007bff; /* Колір іконки в заголовку сайдбару */
+}
+
+/* Інформація про користувача внизу сайдбару */
+.sidebar .user-info {
+    background: rgba(0, 123, 255, 0.05); /* Дуже легкий синій фон */
+    border-radius: 12px;
+    backdrop-filter: blur(5px); /* Зменшуємо розмиття */
+    padding: 15px !important;
+    text-align: center;
+    color: #34495e; /* Темний текст */
+    margin-top: auto; /* Розтягуємо, щоб прилипнути до низу */
+    border: 1px solid rgba(0, 123, 255, 0.1);
+}
+
+.sidebar .user-info h6 {
+    color: #007bff; /* Синій для імені користувача */
+    margin-bottom: 5px;
+}
+
+.sidebar .user-info small {
+    color: #42464a; /* Сірий для додаткової інформації */
+}
+
+.sidebar .user-info .fas {
+    color: #007bff; /* Сині іконки в блоці користувача */
+}
+
+
+.main-content {
+    background-color: var(--light-bg);
+    min-height: 100vh;
+}
+
+.stat-card {
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--info-color));
+}
+
+.stat-card.border-left-success::before {
+    background: linear-gradient(90deg, var(--success-color), #20c997);
+}
+
+.stat-card.border-left-warning::before {
+    background: linear-gradient(90deg, var(--warning-color), #fd7e14);
+}
+
+.stat-card.border-left-danger::before {
+    background: linear-gradient(90deg, var(--danger-color), #e83e8c);
+}
+
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.btn {
+    border-radius: 12px;
+    font-weight: 500;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.alert {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.table {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.table th {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border: none;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.table td {
+    border: none;
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid #f1f3f4;
+    transition: all 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(0,123,255,0.03);
+    transform: scale(1.01);
+}
+
+.badge {
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 500;
+}
+
+.quick-action-card {
+    border: 2px dashed #dee2e6;
+    transition: all 0.3s ease;
+    border-radius: 16px;
+    background: white;
+}
+
+.quick-action-card:hover {
+    border-color: var(--primary-color);
+    background: rgba(0,123,255,0.02);
+    transform: translateY(-4px);
+}
+
+.user-info {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        z-index: 1000;
+        width: 250px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.quick-stats {
+    background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
