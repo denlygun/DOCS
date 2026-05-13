@@ -1,0 +1,62 @@
+openapi: 3.0.0
+
+info:
+  title: CourseWork API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost/api
+
+paths:
+
+  /cars:
+    get:
+      summary: Отримати список автомобілів
+
+      responses:
+        '200':
+          description: Список автомобілів
+
+          content:
+            application/json:
+              schema:
+                type: array
+
+                items:
+                  type: object
+
+                  properties:
+                    id:
+                      type: integer
+
+                    brand:
+                      type: string
+
+                    model:
+                      type: string
+
+                    price:
+                      type: number
+
+  /orders/create:
+    post:
+      summary: Створити замовлення
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+                user_id:
+                  type: integer
+
+                car_id:
+                  type: integer
+
+      responses:
+        '200':
+          description: Замовлення створене
